@@ -3,3 +3,7 @@
 -- Add any additional options here
 
 vim.g.lazyvim_check_order = false
+
+vim.opt.swapfile = false
+vim.opt.backup = false
+vim.opt.writebackup = false

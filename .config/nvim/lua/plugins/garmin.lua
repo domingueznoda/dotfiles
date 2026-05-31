@@ -74,7 +74,9 @@ return {
         }
 
         if not configs.monkeyc_ls then
-          local root = lspconfig.util.root_pattern("manifest.xml") or vim.fn.getcwd()
+          local find_root = lspconfig.util.root_pattern("manifest.xml")
+          local project_root = find_root(vim.fn.getcwd()) or vim.fn.getcwd()
+
           configs.monkeyc_ls = {
             default_config = {
               cmd = {
@@ -85,7 +87,7 @@ return {
                 "com.garmin.monkeybrains.languageserver.LSLauncher",
               },
               filetypes = { "monkeyc", "jungle", "mss" },
-              root_dir = root,
+              root_dir = project_root,
               settings = {
                 {
                   developerKeyPath = vim.g.monkeyc_connect_iq_dev_key_path
@@ -110,9 +112,9 @@ return {
                 typeCheckMsgDisplayed = true,
                 workspaceSettings = {
                   {
-                    path = root(vim.fn.getcwd()),
+                    path = project_root,
                     jungleFiles = {
-                      root(vim.fn.getcwd()) .. "/monkey.jungle",
+                      project_root .. "/monkey.jungle",
                     },
                   },
                 },
