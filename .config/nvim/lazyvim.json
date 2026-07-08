@@ -1,5 +1,6 @@
 {
   "extras": [
+    "lazyvim.plugins.extras.ai.copilot",
     "lazyvim.plugins.extras.ai.avante",
     "lazyvim.plugins.extras.coding.mini-comment",
     "lazyvim.plugins.extras.formatting.prettier",
@@ -20,3 +21,4 @@
   },
   "version": 8
 }
+

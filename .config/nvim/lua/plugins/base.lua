@@ -38,6 +38,30 @@ return {
     },
   },
 
+  -- Tree sitter blade
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = function(_, opts)
+      if type(opts.ensure_installed) == "table" then
+        vim.list_extend(opts.ensure_installed, { "blade", "php" })
+      end
+    end,
+  },
+
+  -- TODO: Telescope support for tabs navigation
+
+  -- Blink suggestions tab navigation
+  {
+    "saghen/blink.cmp",
+    opts = {
+      keymap = {
+        preset = "default",
+        ["<Tab>"] = { "select_next", "fallback" },
+        ["<S-Tab>"] = { "select_prev", "fallback" },
+      },
+    },
+  },
+
   -- TMUX Nav
   {
     "christoomey/vim-tmux-navigator",
@@ -58,6 +82,7 @@ return {
   },
 
   -- Extras (Heavy setup out of the box without any effort)
+  { import = "lazyvim.plugins.extras.ai.copilot" },
   { import = "lazyvim.plugins.extras.ai.avante" },
   { import = "lazyvim.plugins.extras.coding.mini-comment" },
   { import = "lazyvim.plugins.extras.formatting.prettier" },
