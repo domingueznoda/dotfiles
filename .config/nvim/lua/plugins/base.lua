@@ -48,7 +48,22 @@ return {
     end,
   },
 
-  -- TODO: Telescope support for tabs navigation
+  -- Telescope support for tabs navigation
+  {
+    "folke/snacks.nvim",
+    opts = {
+      picker = {
+        win = {
+          input = {
+            keys = {
+              ["<Tab>"] = { "list_down", mode = { "i", "n" } },
+              ["<S-Tab>"] = { "list_up", mode = { "i", "n" } },
+            },
+          },
+        },
+      },
+    },
+  },
 
   -- Blink suggestions tab navigation
   {
