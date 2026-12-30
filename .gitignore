@@ -1,13 +1,5 @@
 *
 !.gitignore
-!README.md
-!LICENSE
 !.Xmodmap
 !.zshrc
 !.tmux.conf
-!.config/
-!.config/nvim/
-!.config/nvim/*
-!.config/nvim/lua/*
-!.config/nvim/lua/config/*
-!.config/nvim/lua/plugins/*

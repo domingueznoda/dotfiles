@@ -1,3 +1,5 @@
+# Add deno completions to search path
+if [[ ":$FPATH:" != *":/home/ubuntu/.zsh/completions:"* ]]; then export FPATH="/home/ubuntu/.zsh/completions:$FPATH"; fi
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
@@ -174,3 +176,11 @@ if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
 fi
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+. "/home/ubuntu/.deno/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/ubuntu/.local/bin:$PATH"
+
+# opencode
+export PATH=/home/ubuntu/.opencode/bin:$PATH
